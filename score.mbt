@@ -1,5 +1,5 @@
 ///|
-fn clamp100(x : Int) -> Int {
+fn clamp100(x : Int32) -> Int32 {
   if x < 0 {
     0
   } else if x > 100 {
@@ -12,17 +12,17 @@ fn clamp100(x : Int) -> Int {
 ///|
 /// Dimension score: 15 base points, +22 per matched keyword (capped),
 /// plus small structural bonuses passed in by the caller.
-fn dimension_score(hits : Int, bonus : Int) -> Int {
+fn dimension_score(hits : Int32, bonus : Int32) -> Int32 {
   clamp100(15 + hits * 22 + bonus)
 }
 
 ///|
 #derive(Debug, Eq)
 pub struct Scores {
-  curiosity : Int
-  controversy : Int
-  revelation : Int
-  total : Int
+  curiosity : Int32
+  controversy : Int32
+  revelation : Int32
+  total : Int32
 }
 
 ///|
@@ -48,5 +48,5 @@ pub fn score_title(title : String) -> Scores {
     (curiosity + controversy + revelation) / 3 * 4 / 5 +
     length_score(f.length) / 5,
   )
-  { curiosity, controversy, revelation, total }
+  { curiosity, controversy, revelation, total, }
 }
