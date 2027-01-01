@@ -45,16 +45,29 @@ fn join_words(words : Array[String]) -> String {
 /// Human-readable report. The CLI prints exactly this text.
 pub fn format_report(r : Report) -> String {
   let mut out = "标题：" + r.title + "\n"
-  out += "总分 " + r.scores.total.to_string() + "（好奇 " +
-    r.scores.curiosity.to_string() + " / 争议 " +
-    r.scores.controversy.to_string() + " / 揭秘 " +
-    r.scores.revelation.to_string() + "）\n"
-  out += "长度 " + r.features.length.to_string() + " 字，数字 " +
-    r.features.digits.to_string() + " 个，问号 " +
-    r.features.question_marks.to_string() + " 个\n"
-  out += "命中词 好奇[" + join_words(r.curiosity_hits) + "] 争议[" +
-    join_words(r.controversy_hits) + "] 揭秘[" +
-    join_words(r.revelation_hits) + "]\n"
+  out += "总分 " +
+    r.scores.total.to_string() +
+    "（好奇 " +
+    r.scores.curiosity.to_string() +
+    " / 争议 " +
+    r.scores.controversy.to_string() +
+    " / 揭秘 " +
+    r.scores.revelation.to_string() +
+    "）\n"
+  out += "长度 " +
+    r.features.length.to_string() +
+    " 字，数字 " +
+    r.features.digits.to_string() +
+    " 个，问号 " +
+    r.features.question_marks.to_string() +
+    " 个\n"
+  out += "命中词 好奇[" +
+    join_words(r.curiosity_hits) +
+    "] 争议[" +
+    join_words(r.controversy_hits) +
+    "] 揭秘[" +
+    join_words(r.revelation_hits) +
+    "]\n"
   for w in r.warnings {
     out += "⚠ " + w + "\n"
   }
