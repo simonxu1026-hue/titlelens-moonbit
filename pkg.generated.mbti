@@ -1,0 +1,69 @@
+// Generated file, DON'T EDIT IT
+package "simonxu1026-hue/titlelens"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn analyze(String) -> Report
+
+pub fn controversy_words() -> Array[String]
+
+pub fn curiosity_words() -> Array[String]
+
+pub fn exaggeration_words() -> Array[String]
+
+pub fn extract_features(String) -> Features
+
+pub fn format_report(Report) -> String
+
+pub fn length_score(Int32) -> Int32
+
+pub fn matched_words(String, Array[String]) -> Array[String]
+
+pub fn rank(Array[String]) -> Array[Report]
+
+pub fn revelation_words() -> Array[String]
+
+pub fn score_title(String) -> Scores
+
+pub fn suggestions(String) -> Array[String]
+
+pub fn warnings(String) -> Array[String]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Features {
+  length : Int32
+  digits : Int32
+  question_marks : Int32
+  exclamations : Int32
+  commas : Int32
+}
+
+#derive(@debug.Debug)
+pub struct Report {
+  title : String
+  scores : Scores
+  features : Features
+  curiosity_hits : Array[String]
+  controversy_hits : Array[String]
+  revelation_hits : Array[String]
+  warnings : Array[String]
+  suggestions : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub struct Scores {
+  curiosity : Int32
+  controversy : Int32
+  revelation : Int32
+  total : Int32
+}
+
+// Type aliases
+
+// Traits
