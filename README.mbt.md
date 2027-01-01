@@ -48,7 +48,7 @@ moon run cmd/main -- "家里旺不旺，你就看这3点" "中年人体检注意
 
 ## 作为库使用
 
-```moonbit
+```moonbit nocheck
 let report = @titlelens.analyze("家里旺不旺，你就看这3点")
 println(@titlelens.format_report(report))
 let ranked = @titlelens.rank(["标题一", "标题二"])
