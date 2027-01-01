@@ -36,8 +36,7 @@ test "clean title has no exaggeration warning" {
 ///|
 test "rank puts stronger title first" {
   let ranked = @titlelens.rank([
-    "中年人体检注意事项",
-    "原来答案藏在这里，为什么没人告诉你？",
+    "中年人体检注意事项", "原来答案藏在这里，为什么没人告诉你？",
   ])
   assert_eq(ranked.length(), 2)
   assert_true(ranked[0].scores.total >= ranked[1].scores.total)
@@ -45,7 +44,9 @@ test "rank puts stronger title first" {
 
 ///|
 test "report mentions title and total" {
-  let text = @titlelens.format_report(@titlelens.analyze("家里旺不旺看这3点"))
+  let text = @titlelens.format_report(
+    @titlelens.analyze("家里旺不旺看这3点"),
+  )
   assert_true(text.contains("家里旺不旺看这3点"))
   assert_true(text.contains("总分"))
 }
