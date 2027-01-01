@@ -3,11 +3,11 @@
 /// All counts are over Unicode code points as seen by MoonBit `Char`.
 #derive(Debug, Eq)
 pub struct Features {
-  length : Int
-  digits : Int
-  question_marks : Int
-  exclamations : Int
-  commas : Int
+  length : Int32
+  digits : Int32
+  question_marks : Int32
+  exclamations : Int32
+  commas : Int32
 }
 
 ///|
@@ -27,13 +27,13 @@ pub fn extract_features(title : String) -> Features {
       commas += 1
     }
   }
-  { length: title.length(), digits, question_marks, exclamations, commas }
+  { length: title.length(), digits, question_marks, exclamations, commas, }
 }
 
 ///|
 /// Ideal length band for Chinese feed titles: long enough to carry a hook,
 /// short enough to survive truncation in a feed card.
-pub fn length_score(length : Int) -> Int {
+pub fn length_score(length : Int32) -> Int32 {
   if length >= 12 && length <= 28 {
     100
   } else if length >= 8 && length <= 34 {
