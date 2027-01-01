@@ -1,1 +1,6 @@
+import {
+  "moonbitlang/core/env",
+  "simonxu1026-hue/titlelens" @lib,
+}
+
 pkgtype(kind: "executable")
