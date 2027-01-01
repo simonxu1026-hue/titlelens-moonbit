@@ -1,13 +1,14 @@
 ///|
 /// Basic, transparent features extracted from a title.
 /// All counts are over Unicode code points as seen by MoonBit `Char`.
+#derive(Debug, Eq)
 pub struct Features {
   length : Int
   digits : Int
   question_marks : Int
   exclamations : Int
   commas : Int
-} derive(Debug, Eq)
+}
 
 ///|
 pub fn extract_features(title : String) -> Features {
